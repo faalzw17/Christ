@@ -518,22 +518,26 @@ const Intro = (() => {
   }
 
   async function run() {
-    if (ran) return; ran = true;
-    await sleep(1800);                           // layar hitam pekat
-    Snow.start(7);                               // salju mulai turun perlahan
-    await sleep(2800);
-    const ok = await Music.start();              // musik fade-in 5 detik
-    if (!ok) { hint.classList.add('show'); Music.armGesture(() => hint.classList.remove('show')); }
-    await sleep(900);
-    Music.showControls();
-    page.classList.add('tree-up'); wrap.classList.add('rise');
-    await sleep(2800);
-    wrap.classList.add('lit');                   // lampu berkedip + partikel cahaya
-    await sleep(1500);
-    tag.classList.add('show');
-    await sleep(2200);
-    enter.classList.add('show');
+  async function run() {
+  if (ran) return; ran = true;
+  Snow.start(7);
+  page.classList.add('tree-up');
+  wrap.classList.add('rise');
+
+  const ok = await Music.start();
+  if (!ok) {
+    hint.classList.add('show');
+    Music.armGesture(() => hint.classList.remove('show'));
   }
+
+  Music.showControls();
+  await sleep(2800);
+  wrap.classList.add('lit');
+  await sleep(1500);
+  tag.classList.add('show');
+  await sleep(2200);
+  enter.classList.add('show');
+}
 
   return {
     init() {
